@@ -17,81 +17,111 @@
 
     body {
       font-family: 'Fredoka', cursive, sans-serif;
-      background: #fdf2f8 url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=1600&auto=format&fit=crop') center/cover fixed no-repeat;
-      color: #fff;
+      /* Fondo espejo de agua Y2K acorde a todo el portafolio */
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 38%),
+        radial-gradient(circle at 82% 18%, rgba(249, 168, 212, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 78% 82%, rgba(244, 114, 182, 0.35) 0%, transparent 50%),
+        linear-gradient(135deg, #fdf2f8 0%, #fbcfe8 45%, #fce7f3 100%);
+      color: #881337;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      padding: 20px 10px;
+      padding: 24px 16px;
       overflow-x: hidden;
     }
 
-    /* Marco exterior metálico rosado estilo consola */
+    /* Carcasa exterior metálica rosada */
     .frame {
-      width: 900px;
+      width: 920px;
       max-width: 98vw;
       background: linear-gradient(135deg, 
           #fce7f3 0%, 
-          #f472b6 20%, 
-          #f43f5e 45%, 
-          #fda4af 55%, 
-          #e11d48 80%, 
-          #881337 100%);
-      border: 4px solid #fff1f2;
-      border-radius: 40px;
-      padding: 20px;
-      box-shadow: 0 30px 60px rgba(136, 19, 55, 0.4), inset 0 4px 10px rgba(255, 255, 255, 0.9);
+          #f472b6 22%, 
+          #f43f5e 48%, 
+          #fda4af 60%, 
+          #e11d48 85%, 
+          #9f1239 100%);
+      border: 4px solid #ffffff;
+      border-radius: 38px;
+      padding: 16px;
+      box-shadow: 
+        0 24px 50px rgba(136, 19, 55, 0.28),
+        inset 0 4px 10px rgba(255, 255, 255, 0.9);
       position: relative;
     }
 
-    /* Pantalla interna morada */
+    /* Tablero interior claro estilo rosa perla */
     .board {
-      background-color: #2e1065;
+      background: linear-gradient(180deg, #fff1f2 0%, #ffffff 55%, #fdf2f8 100%);
       border: 3px solid #fecdd3;
-      border-radius: 20px;
-      padding: 24px;
+      border-radius: 24px;
+      padding: 26px 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
-      box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
-      color: #fff;
+      gap: 18px;
+      box-shadow: inset 0 2px 12px rgba(244, 63, 94, 0.08);
+      color: #881337;
     }
 
     header {
       text-align: center;
-      border-bottom: 2px dashed rgba(255,255,255,0.3);
-      padding-bottom: 12px;
+      border-bottom: 2px dashed #fda4af;
+      padding-bottom: 14px;
       width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-pill {
+      background: linear-gradient(90deg, #f43f5e, #ec4899);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(244, 63, 94, 0.3);
     }
 
     h1 {
-      font-size: 1.8rem;
+      font-size: 1.75rem;
       font-weight: 700;
-      color: #ffffff;
-      letter-spacing: 1px;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+      color: #881337;
+      letter-spacing: 0.5px;
     }
 
     p.subtitle {
-      color: #fef08a;
-      font-size: 0.9rem;
-      margin-top: 4px;
+      color: #be185d;
+      font-size: 0.92rem;
       font-weight: 600;
     }
 
-    /* Contenedor responsivo para YouTube */
+    /* Marco del reproductor responsivo 16:9 */
+    .video-stage {
+      width: 100%;
+      background: #fff5f7;
+      border: 2px solid #fecdd3;
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 8px 20px rgba(136, 19, 55, 0.1);
+    }
+
     .video-wrapper {
       position: relative;
       width: 100%;
-      padding-bottom: 56.25%; /* Proporción 16:9 */
+      padding-bottom: 56.25%;
       height: 0;
-      background: rgba(0, 0, 0, 0.6);
-      border: 2px solid #fecdd3;
-      border-radius: 16px;
+      background: #ffe4e6;
+      border: 2px solid #fda4af;
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+      box-shadow: inset 0 0 12px rgba(225, 29, 72, 0.15);
     }
 
     .video-wrapper iframe {
@@ -103,23 +133,40 @@
       border: 0;
     }
 
-    .btn-back {
-      background: linear-gradient(180deg, #ffffff 0%, #ffe4e6 60%, #f472b6 100%);
-      color: #881337;
-      text-decoration: none;
-      font-weight: 700;
-      padding: 10px 24px;
-      border-radius: 20px;
-      border: 1px solid #fda4af;
-      box-shadow: 0 4px 0 #be185d, 0 5px 8px rgba(0,0,0,0.25);
-      transition: all 0.1s ease;
-      margin-top: 6px;
-      font-size: 0.85rem;
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
     }
 
-    .btn-back:active {
-      transform: translateY(4px);
-      box-shadow: 0 0 0 #be185d;
+    .video-caption {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #9f1239;
+      background: #ffe4e6;
+      border: 1.5px solid #fecdd3;
+      padding: 7px 16px;
+      border-radius: 999px;
+    }
+
+    .btn-youtube {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
+      border: 2px solid #ffffff;
+      padding: 7px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(225, 29, 72, 0.28);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-youtube:hover {
+      transform: translateY(-2px);
+      background: #f43f5e;
     }
   </style>
 </head>
@@ -129,22 +176,28 @@
     <div class="board">
 
       <header>
+        <span class="header-pill">Entrega N° 3 • Taller de Interfaces</span>
         <h1>🎬 Video Tutorial</h1>
-        <p class="subtitle">Sintetizador en Max</p>
+        <p class="subtitle">Sintetizador y Control Sonoro en Max 9</p>
       </header>
 
       <!-- Reproductor Incrustado de YouTube -->
-      <div class="video-wrapper">
-        <iframe 
-          src="https://www.youtube.com/embed/TU_ID_DE_YOUTUBE" 
-          title="Sintetizador en Max" 
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
+      <div class="video-stage">
+        <div class="video-wrapper">
+          <iframe 
+            src="https://www.youtube.com/embed/wULVk8W4BRI" 
+            title="Sintetizador en Max" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
       </div>
 
-      <a href="../index.html" class="btn-back">🔙 VOLVER AL PORTAFOLIO</a>
+      <div class="footer-actions">
+        <div class="video-caption">🎛️ Parche de síntesis y manipulación en tiempo real (Presentation Mode)</div>
+        <a href="https://www.youtube.com/watch?v=wULVk8W4BRI" target="_blank" rel="noopener" class="btn-youtube">▶️ Abrir en YouTube ↗</a>
+      </div>
 
     </div>
   </div>
